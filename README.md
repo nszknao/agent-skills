@@ -7,6 +7,7 @@ Reusable AI agent skills for Codex, Claude Code, Cursor, Copilot, and more.
 | Skill | Description |
 |---|---|
 | [development-workflow](./skills/development-workflow/) | Plan, implement, and verify code changes with independent reviews before and after implementation (Japanese) |
+| [codebase-diagnostics](./skills/codebase-diagnostics/) | Inspect existing code for technical debt, misplaced responsibilities, reliability issues, and security concerns, then prioritize findings (Japanese) |
 | [marp-slides](./skills/marp-slides/) | Marp Markdown slide creation with information design, layout, and CSS quality |
 
 ## Usage
@@ -27,6 +28,14 @@ Invoke `$development-workflow` with your task. To use it by default across proje
 ```
 
 The workflow uses independent subagents by default. [Optional external reviews](./skills/development-workflow/references/critique.md) use the Claude Code CLI or Codex CLI and require explicit permission to send the review materials to the selected service.
+
+#### Codebase diagnostics
+
+```text
+$skill-installer Install codebase-diagnostics from https://github.com/nszknao/agent-skills/tree/main/skills/codebase-diagnostics
+```
+
+Invoke `$codebase-diagnostics` for a read-only assessment of the repository, or specify a feature or directory to focus on.
 
 #### Marp slides
 
