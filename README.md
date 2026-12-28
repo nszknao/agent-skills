@@ -19,9 +19,14 @@ Reusable AI agent skills for Codex, Claude Code, Cursor, Copilot, and more.
 $skill-installer Install development-workflow from https://github.com/nszknao/agent-skills/tree/main/skills/development-workflow
 ```
 
-Invoke `$development-workflow` with your task. To make it the default for code changes across projects, merge the marked block from [AGENTS.md.example](./skills/development-workflow/references/AGENTS.md.example) into `~/.codex/AGENTS.md`, preserving your other instructions.
+Invoke `$development-workflow` with your task. To use it by default across projects, add the following to your existing `~/.codex/AGENTS.md`.
 
-Codex handles independent review by default. [Optional Claude Code review](./skills/development-workflow/references/review.md) requires explicit authorization to send the review materials externally, a POSIX environment, Python 3.9+, and the Claude Code CLI.
+```markdown
+コード変更を依頼されたときは $development-workflow を使う。
+質問・調査・設計相談・レビューのみの依頼と、委任された子タスクは対象外とする。
+```
+
+Codex handles independent reviews by default. [Optional Claude Code review](./skills/development-workflow/references/critique.md) requires the Claude Code CLI and explicit permission to send the review materials externally.
 
 #### Marp slides
 
