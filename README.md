@@ -6,7 +6,7 @@ Reusable AI agent skills for Codex, Claude Code, Cursor, Copilot, and more.
 
 | Skill | Description |
 |---|---|
-| [development-workflow](./skills/development-workflow/) | Plan, implement, verify, and review changes with Codex (Japanese) |
+| [development-workflow](./skills/development-workflow/) | Plan, implement, and verify code changes with independent reviews before and after implementation (Japanese) |
 | [marp-slides](./skills/marp-slides/) | Marp Markdown slide creation with information design, layout, and CSS quality |
 
 ## Usage
@@ -26,7 +26,7 @@ Invoke `$development-workflow` with your task. To use it by default across proje
 質問・調査・設計相談・レビューのみの依頼と、委任された子タスクは対象外とする。
 ```
 
-Codex handles independent reviews by default. [Optional Claude Code review](./skills/development-workflow/references/critique.md) requires the Claude Code CLI and explicit permission to send the review materials externally.
+The workflow uses independent subagents by default. [Optional external reviews](./skills/development-workflow/references/critique.md) use the Claude Code CLI or Codex CLI and require explicit permission to send the review materials to the selected service.
 
 #### Marp slides
 
