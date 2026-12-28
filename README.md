@@ -7,6 +7,7 @@ Reusable AI agent skills for Codex, Claude Code, Cursor, Copilot, and more.
 | Skill | Description |
 |---|---|
 | [development-workflow](./skills/development-workflow/) | Plan, implement, and verify code changes with independent reviews before and after implementation (Japanese) |
+| [decision-context](./skills/decision-context/) | Capture the reasons behind product and engineering decisions, alternatives considered, and discoveries from a conversation (Japanese) |
 | [codebase-diagnostics](./skills/codebase-diagnostics/) | Inspect existing code for technical debt, misplaced responsibilities, reliability issues, and security concerns, then prioritize findings (Japanese) |
 | [marp-slides](./skills/marp-slides/) | Marp Markdown slide creation with information design, layout, and CSS quality |
 
@@ -28,6 +29,14 @@ Invoke `$development-workflow` with your task. To use it by default across proje
 ```
 
 The workflow uses independent subagents by default. [Optional external reviews](./skills/development-workflow/references/critique.md) use the Claude Code CLI or Codex CLI and require explicit permission to send the review materials to the selected service.
+
+#### Decision context
+
+```text
+$skill-installer Install decision-context from https://github.com/nszknao/agent-skills/tree/main/skills/decision-context
+```
+
+Invoke `$decision-context` to draft a summary in chat. Ask explicitly to publish it on a PR or update an existing comment. When installed, the skill also works with `development-workflow` during PR creation and updates.
 
 #### Codebase diagnostics
 
