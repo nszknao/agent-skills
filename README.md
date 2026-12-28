@@ -6,21 +6,39 @@ Reusable AI agent skills for Codex, Claude Code, Cursor, Copilot, and more.
 
 | Skill | Description |
 |---|---|
+| [development-workflow](./skills/development-workflow/) | Plan, implement, verify, and review changes with Codex (Japanese) |
 | [marp-slides](./skills/marp-slides/) | Marp Markdown slide creation with information design, layout, and CSS quality |
 
 ## Usage
 
 ### Codex
 
-Ask Codex to install the skill from this repository:
+#### Development workflow
+
+```text
+$skill-installer Install development-workflow from https://github.com/nszknao/agent-skills/tree/main/skills/development-workflow
+```
+
+Invoke `$development-workflow` with your task. To use it by default across projects, add the following to your existing `~/.codex/AGENTS.md`.
+
+```markdown
+コード変更を依頼されたときは $development-workflow を使う。
+質問・調査・設計相談・レビューのみの依頼と、委任された子タスクは対象外とする。
+```
+
+Codex handles independent reviews by default. [Optional Claude Code review](./skills/development-workflow/references/critique.md) requires the Claude Code CLI and explicit permission to send the review materials externally.
+
+#### Marp slides
 
 ```text
 $skill-installer Install marp-slides from https://github.com/nszknao/agent-skills/tree/main/skills/marp-slides
 ```
 
-Then invoke it with `$marp-slides`, or ask for a Marp or Markdown-based slide deck.
+Invoke `$marp-slides` or ask for a Marp or Markdown-based slide deck.
 
 ### Claude Code
+
+The Marp plugin requires [Claude Code 2.1.142](https://github.com/anthropics/claude-code/releases/tag/v2.1.142) or later.
 
 ```bash
 /plugin marketplace add nszknao/agent-skills
